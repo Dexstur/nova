@@ -1,0 +1,6 @@
+# Port will default to 3100 if not set
+PORT="3232" 
+
+# Database Configuration
+# SQLite database file path (relative to prisma folder)
+DATABASE_URL="file:./db.sqlite"

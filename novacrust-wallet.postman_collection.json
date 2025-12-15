@@ -1,0 +1,215 @@
+{
+  "info": {
+    "_postman_id": "novacrust-wallet-api",
+    "name": "Novacrust Wallet API",
+    "description": "API collection for Novacrust Basic Wallet Services - wallet management, funding, transfers, and transaction history",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "novacrust"
+  },
+  "item": [
+    {
+      "name": "Wallet",
+      "item": [
+        {
+          "name": "Create Wallet",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"currency\": \"USD\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/wallet",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "wallet"]
+            },
+            "description": "Create a new wallet with specified currency (USD or BTC)"
+          },
+          "response": []
+        },
+        {
+          "name": "List Wallets",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/wallet",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "wallet"]
+            },
+            "description": "Get a list of all wallets in the system"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Wallet by Address",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/wallet/:address",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "wallet", ":address"],
+              "variable": [
+                {
+                  "key": "address",
+                  "value": "1100001001",
+                  "description": "Wallet address (account number)"
+                }
+              ]
+            },
+            "description": "Retrieve wallet details by wallet address"
+          },
+          "response": []
+        }
+      ],
+      "description": "Endpoints for wallet management - create, list, and retrieve wallet information"
+    },
+    {
+      "name": "Transaction",
+      "item": [
+        {
+          "name": "Fund Wallet",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"address\": \"1100001001\",\n  \"amount\": 100,\n  \"reference\": \"TXN_REF_123456\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/transaction/fund",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "transaction", "fund"]
+            },
+            "description": "Fund a wallet with specified amount from external source. Reference is optional and auto-generated if not provided."
+          },
+          "response": []
+        },
+        {
+          "name": "Transfer Between Wallets",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"walletAddress\": \"1100001001\",\n  \"beneficiaryAddress\": \"1100001002\",\n  \"amount\": 50,\n  \"reference\": \"TRANSFER_123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/transaction/transfer",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "transaction", "transfer"]
+            },
+            "description": "Transfer funds between wallets. A $3 fee is automatically charged to the sender."
+          },
+          "response": []
+        },
+        {
+          "name": "Transaction History",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/transaction/history/:address?page=1&limit=10&type=CREDIT&status=SUCCESS&search=",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "transaction", "history", ":address"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1",
+                  "description": "Page number (optional, default: 1)"
+                },
+                {
+                  "key": "limit",
+                  "value": "10",
+                  "description": "Items per page (optional, default: 10)"
+                },
+                {
+                  "key": "type",
+                  "value": "CREDIT",
+                  "description": "Filter by type: CREDIT, DEBIT, or FEE (optional)"
+                },
+                {
+                  "key": "status",
+                  "value": "SUCCESS",
+                  "description": "Filter by status: PENDING, SUCCESS, or FAILED (optional)"
+                },
+                {
+                  "key": "search",
+                  "value": "",
+                  "description": "Search by reference, sender, or recipient address (optional)"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "address",
+                  "value": "1100001001",
+                  "description": "Wallet address to get history for"
+                }
+              ]
+            },
+            "description": "Get transaction history for a wallet with optional filters and pagination"
+          },
+          "response": []
+        },
+        {
+          "name": "Balance Logs",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/transaction/logs/:address?page=1&limit=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "transaction", "logs", ":address"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1",
+                  "description": "Page number (optional, default: 1)"
+                },
+                {
+                  "key": "limit",
+                  "value": "10",
+                  "description": "Items per page (optional, default: 10)"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "address",
+                  "value": "1100001001",
+                  "description": "Wallet address to get logs for"
+                }
+              ]
+            },
+            "description": "Get balance change logs (audit trail) for a wallet showing before/after balances for each transaction"
+          },
+          "response": []
+        }
+      ],
+      "description": "Endpoints for transaction operations - funding, transfers, history, and logs"
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3232",
+      "type": "string"
+    }
+  ]
+}

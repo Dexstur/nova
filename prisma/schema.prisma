@@ -1,0 +1,71 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider   = "prisma-client"
+  output     = "../generated/prisma"
+  engineType = "client"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+enum TransactionStatus {
+  PENDING
+  SUCCESS
+  FAILED
+}
+
+enum TransactionType {
+  CREDIT
+  DEBIT
+  FEE
+}
+
+model Wallet {
+  id       Int    @id @default(autoincrement())
+  address  String @unique
+  balance  BigInt @default(0)
+  currency String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  transactions Transaction[]
+  logs         WalletLog[]
+}
+
+model Transaction {
+  id     Int    @id @default(autoincrement())
+  amount BigInt
+
+  reference          String            @unique @default(cuid())
+  walletAddress      String
+  type               TransactionType
+  status             TransactionStatus @default(PENDING)
+  beneficiaryAddress String?
+  senderAddress      String?
+  meta               Json?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  wallet Wallet @relation(fields: [walletAddress], references: [address])
+}
+
+model WalletLog {
+  id            Int    @id @default(autoincrement())
+  walletAddress String
+  tnx_ref       String @unique
+
+  before BigInt
+  after  BigInt
+
+  timestamp DateTime @default(now())
+
+  wallet Wallet @relation(fields: [walletAddress], references: [address])
+}
