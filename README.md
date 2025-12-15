@@ -106,7 +106,7 @@ Import the `novacrust-wallet.postman_collection.json` file into Postman to test 
 
 ## Database
 
-The project uses SQLite for simplicity. The database file (`db.sqlite`) is created automatically in the `prisma` folder on first migration.
+The project uses SQLite for simplicity. The database file (`db.sqlite`) is created automatically in the `root directory` on first migration.
 
 ### Reset Database
 
