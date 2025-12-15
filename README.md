@@ -2,6 +2,12 @@
 
 A simple, lightweight digital wallet system built with NestJS that provides wallet management, external funding, peer-to-peer transfers, and comprehensive transaction tracking.
 
+## Assumptions
+
+- Considered as a microservice or third-party so no user or authentication is used/implemented
+- Funding happens externally to put money within the system, but money cannot leave the system and can only be moved from one wallet to another
+- As an added touch I added a fee for all p2p transactions borne completely by the sender with a fixed amount for simplicity
+
 ## Features
 
 - **Wallet Management** - Create wallets with auto-generated sequential addresses
